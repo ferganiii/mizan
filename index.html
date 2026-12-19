@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ميزان - حسابات ومخزون | MIZAN</title>
+<meta name="description" content="ميزان - حسابات ومخزون | MIZAN. برنامج لتجارتك، بيشتغل على تليفونك من غير إنترنت. فواتير وأرصدة، مخزون، أرباح، تقارير، ونسخ احتياطي مشفّر.">
+<meta name="theme-color" content="#0f2a44">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiIHZpZXdCb3g9IjAgMCAxMDI0IDEwMjQiPiA8cmVjdCB3aWR0aD0iMTAyNCIgaGVpZ2h0PSIxMDI0IiByeD0iMjI4IiBmaWxsPSIjMEUyMzQwIi8+IDxnIHN0cm9rZT0iI0Y2RjlGQyIgc3Ryb2tlLXdpZHRoPSI0NCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIj4gPGxpbmUgeDE9IjM5MiIgeTE9IjY4NiIgeDI9IjYzMiIgeTI9IjY4NiIvPiA8bGluZSB4MT0iNTEyIiB5MT0iNjg2IiB4Mj0iNTEyIiB5Mj0iMzU4Ii8+IDxsaW5lIHgxPSIzMDAiIHkxPSIzNTgiIHgyPSI3MjQiIHkyPSIzNTgiLz4gPGxpbmUgeDE9IjMwMCIgeTE9IjM1OCIgeDI9IjMwMCIgeTI9IjQyNiIgc3Ryb2tlLXdpZHRoPSIzMCIvPiA8bGluZSB4MT0iNzI0IiB5MT0iMzU4IiB4Mj0iNzI0IiB5Mj0iNDI2IiBzdHJva2Utd2lkdGg9IjMwIi8+IDwvZz4gPGNpcmNsZSBjeD0iNTEyIiBjeT0iMzU4IiByPSI0NiIgZmlsbD0iI0M5QTIyNyIvPiA8cGF0aCBkPSJNMjEyIDQyNiBBODggODggMCAwIDAgMzg4IDQyNiBaIiBmaWxsPSIjQzlBMjI3Ii8+IDxwYXRoIGQ9Ik02MzYgNDI2IEE4OCA4OCAwIDAgMCA4MTIgNDI2IFoiIGZpbGw9IiNDOUEyMjciLz4gPC9zdmc+">
+<style>
+  :root{
+    --navy:#0f2a44; --ink:#16202c; --muted:#5d6b7a; --line:#e2e8f0;
+    --bg:#f4f7fa; --card:#ffffff; --accent:#1f5fa8; --ok:#157347;
+    --radius:16px; --shadow:0 1px 2px rgba(15,42,68,.06), 0 8px 24px rgba(15,42,68,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --navy:#0b1f33; --ink:#e8eef5; --muted:#9fb0c2; --line:#22303f;
+           --bg:#0d1621; --card:#141f2c; --accent:#5aa0e6; --ok:#5ac08a;
+           --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px rgba(0,0,0,.35); }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Sans Arabic",Arial,sans-serif;
+    font-size:16px; line-height:1.7; -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+  .hero{
+    background:linear-gradient(160deg,var(--navy),#17456f);
+    color:#fff; border-radius:22px; padding:26px 20px 22px; box-shadow:var(--shadow);
+  }
+  .logo{width:68px;height:68px;margin-bottom:14px}
+  .logo svg{width:68px;height:68px;display:block}
+  .sub{font-size:15px;margin:0 0 2px;color:#bcd2e8;font-weight:600;letter-spacing:0}
+  .en{font-size:12.5px;margin:0 0 10px;color:#9dbad6;letter-spacing:.6px;direction:ltr;text-align:right;font-weight:600}
+  h1{font-size:26px;margin:0 0 6px;letter-spacing:0}
+  .tagline{font-size:15px;margin:0;color:#d7e4f2}
+  .btn{
+    display:block;text-align:center;text-decoration:none;
+    background:#fff;color:var(--navy);font-weight:700;font-size:17px;
+    padding:15px 18px;border-radius:14px;margin-top:18px;
+    border:1px solid rgba(255,255,255,.5);
+  }
+  .btn:active{transform:translateY(1px)}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:14px;font-size:13px;color:#c8d8e8}
+  .meta span{white-space:nowrap}
+  h2{font-size:17px;margin:26px 0 10px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px}
+  .card + .card{margin-top:12px}
+  .feat{display:grid;gap:12px}
+  .feat .f{display:flex;gap:12px;align-items:flex-start}
+  .feat .i{
+    flex:0 0 34px;height:34px;border-radius:10px;background:rgba(31,95,168,.1);color:var(--accent);
+    display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700
+  }
+  .feat b{display:block;font-size:15px;margin-bottom:1px}
+  .feat small{color:var(--muted);font-size:13.5px;line-height:1.6;display:block}
+  ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+  ol.steps li{
+    position:relative;padding:0 44px 0 0;margin:0 0 16px;counter-increment:s;
+  }
+  ol.steps li:last-child{margin-bottom:0}
+  ol.steps li::before{
+    content:counter(s);position:absolute;right:0;top:1px;
+    width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;
+    font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center
+  }
+  ol.steps b{display:block;font-size:15px}
+  ol.steps small{display:block;color:var(--muted);font-size:13.5px;line-height:1.65}
+  .note{background:rgba(21,115,71,.08);border:1px solid rgba(21,115,71,.25);color:var(--ok);
+        border-radius:12px;padding:12px 14px;font-size:14px;margin-top:12px}
+  .support{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .phone{font-weight:700;font-size:16px;letter-spacing:.4px;text-align:right;margin:2px 0 4px}
+  .support .wa{background:var(--accent);color:#fff;text-decoration:none;font-weight:700;
+               padding:11px 16px;border-radius:12px;font-size:14px;white-space:nowrap}
+  .muted{color:var(--muted);font-size:13.5px}
+  footer{margin-top:26px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.9}
+  .ver{font-variant-numeric:tabular-nums}
+  @media (min-width:720px){
+    .wrap{max-width:760px;padding:34px 24px 56px}
+    h1{font-size:30px}
+    .hero{padding:34px 30px 28px}
+    .feat{grid-template-columns:1fr 1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <!-- العلامة: أيقونة الميزان اللي محمد اختارها، مرسومة جوّه الصفحة زي ما هي، مفيش ملف صورة -->
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 1024 1024" focusable="false">
+        <rect width="1024" height="1024" rx="228" fill="#0E2340"/>
+        <g stroke="#F6F9FC" stroke-width="44" stroke-linecap="round" fill="none">
+        <line x1="392" y1="686" x2="632" y2="686"/>
+        <line x1="512" y1="686" x2="512" y2="358"/>
+        <line x1="300" y1="358" x2="724" y2="358"/>
+        <line x1="300" y1="358" x2="300" y2="426" stroke-width="30"/>
+        <line x1="724" y1="358" x2="724" y2="426" stroke-width="30"/>
+        </g>
+        <circle cx="512" cy="358" r="46" fill="#C9A227"/>
+        <path d="M212 426 A88 88 0 0 0 388 426 Z" fill="#C9A227"/>
+        <path d="M636 426 A88 88 0 0 0 812 426 Z" fill="#C9A227"/>
+      </svg>
+    </div>
+    <h1>ميزان</h1>
+    <p class="sub">حسابات ومخزون</p>
+    <p class="en">MIZAN – Accounts &amp; Inventory</p>
+    <p class="tagline">برنامج لتجارتك، بيشتغل على تليفونك من غير إنترنت وكل بياناتك على جهازك.</p>
+
+    <!-- زر التنزيل: بينزّل الـAPK من الـrelease المنشور في ريبو التنزيل العام. -->
+    <a class="btn" href="https://github.com/ferganiii/mizan/releases/latest/download/mizan.apk" rel="noopener">تنزيل التطبيق <span dir="ltr">(APK)</span></a>
+
+    <div class="meta">
+      <span>الإصدار <span class="ver">1.0</span></span>
+      <span>أندرويد ٨ أو أحدث</span>
+      <span>حوالي ٢٨ ميجا</span>
+      <span>بدون إنترنت</span>
+    </div>
+  </header>
+
+  <h2>بيع وشراء ومخزون في مكان واحد</h2>
+  <div class="card feat">
+    <div class="f"><div class="i">١</div><div><b>فواتير بيع وشراء ومرتجعات</b><small>أصناف وأسعار وخصم، ودفع نقدي أو آجل، ورصيد كل عميل ومورد.</small></div></div>
+    <div class="f"><div class="i">٢</div><div><b>مخزون وأرباح حقيقية</b><small>كمية كل صنف، تنبيه الأصناف الخلصانة، وتكلفة متوسطة عشان الربح يطلع صح.</small></div></div>
+    <div class="f"><div class="i">٣</div><div><b>تقارير وكشوف حساب</b><small>تقرير الأرباح، كشف حساب للعميل والمورد، تصدير <span dir="ltr">Excel</span>، وطباعة على طابعة إيصالات ٨٠ مم.</small></div></div>
+    <div class="f"><div class="i">٤</div><div><b>بياناتك محفوظة على جهازك</b><small>نسخة احتياطية مشفّرة بكلمة سر تختارها أنت، وتفعيل بكود من غير إنترنت.</small></div></div>
+  </div>
+
+  <h2>خطوات التثبيت</h2>
+  <div class="card">
+    <ol class="steps">
+      <li><b>نزّل الملف</b><small>دوس على زر التنزيل فوق، واستنى الملف ينزل على التليفون.</small></li>
+      <li><b>اسمح بالتثبيت من مصدر غير معروف</b><small>لما يطلب منك، افتح الإعدادات واسمح للمتصفح أو «مدير الملفات» إنه يثبّت تطبيقات. الاسم بيختلف من تليفون لتاني: «تثبيت تطبيقات غير معروفة» أو «مصادر غير معروفة».</small></li>
+      <li><b>افتح الملف وثبّت</b><small>من شريط التنزيلات أو من مجلد <span dir="ltr">Downloads</span>، دوس على الملف واختار «تثبيت».</small></li>
+      <li><b>افتح التطبيق وانسخ كود الطلب</b><small>أول مرة هيفتح على شاشة فيها كود طلب. دوس «نسخ».</small></li>
+      <li><b>ابعت كود الطلب واستلم كود التفعيل</b><small>ابعته لنا على واتساب، وابعتلك كود التفعيل. الصقه في خانة «كود التفعيل» ودوس «تفعيل». وخلاص، البرنامج شغال على طول.</small></li>
+    </ol>
+    <div class="note">محتاج أندرويد ٨ (<span dir="ltr">8.0</span>) أو أحدث. التطبيق بيشتغل من غير إنترنت بعد التفعيل.</div>
+  </div>
+
+  <h2>خصوصيتك</h2>
+  <div class="card">
+    <div class="muted">بياناتك على جهازك بس، مفيش سيرفر، إحنا مش بنشوف حساباتك. مفيش أي بيانات بتطلع من التليفون إلا لو أنت بعتّها بنفسك (زي نسخة احتياطية أو فاتورة على واتساب).</div>
+  </div>
+
+  <h2>الدعم</h2>
+  <div class="card support">
+    <div>
+      <b>محتاج مساعدة في التثبيت أو التفعيل؟</b>
+      <div class="muted">واتساب الدعم</div>
+      <div class="phone" dir="ltr">01041852987</div>
+      <div class="muted">ابعت صورة الشاشة لو فيه رسالة خطأ.</div>
+    </div>
+    <!-- رقم الدعم: 01041852987 (واتساب). اللينك بيستخدم الصيغة الدولية بدون + وبدون مسافات. -->
+    <a class="wa" href="https://wa.me/201041852987" rel="noopener">واتساب الدعم</a>
+  </div>
+
+  <footer>
+    <div>ميزان - حسابات ومخزون · MIZAN · الإصدار <span class="ver">1.0</span></div>
+    <div>التطبيق بيشتغل أوفلاين بالكامل، ومحتاج أندرويد ٨ أو أحدث.</div>
+  </footer>
+
+</div>
+</body>
+</html>
